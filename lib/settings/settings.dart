@@ -9,7 +9,9 @@ class Settings {
     this.model = 'deepseek-flash',
   });
   final String key, url, model;
-  static const _store = FlutterSecureStorage();
+  static const _store = FlutterSecureStorage(
+    aOptions: AndroidOptions(migrateWithBackup: true),
+  );
   static Future<Settings> load() async {
     final raw = await _store.read(key: 'provider');
     if (raw == null) return const Settings();
