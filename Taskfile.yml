@@ -1,0 +1,12 @@
+version: '3'
+tasks:
+  check:
+    cmds:
+      - dart format --output=none --set-exit-if-changed lib test
+      - flutter analyze
+  test:
+    cmds:
+      - flutter test
+  build:
+    cmds:
+      - flutter build apk --release
